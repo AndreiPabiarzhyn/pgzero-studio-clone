@@ -4236,7 +4236,7 @@ body.game-modal-dragging .game-modal-header {
 .startup-nav__item.is-active { background: var(--st-accent); color: #182015; }
 .startup-nav__item:not(.is-active):hover { background: #313d37; }
 .startup-nav__item svg, .startup-nav__item img { width: 20px; height: 20px; }
-.startup-sidebar__art { position: absolute; inset: auto 0 0; height: 50%; background: url('./assets/startup/cat-island.png') center bottom / contain no-repeat; pointer-events: none; }
+.startup-sidebar__art { position: absolute; inset: auto 0 34px; height: 50%; background: url('./assets/startup/cat-island.png') center bottom / contain no-repeat; pointer-events: none; }
 .startup-workspace { min-width: 0; flex: 1; height: 100%; overflow-y: auto; }
 .startup-topbar { display: flex; justify-content: flex-end; padding: 18px 32px 0; position: relative; z-index: 2; }
 #projectStartupScreen .pg-lang-switch { position: static; margin: 0; background: transparent; border: 0; box-shadow: none; }
@@ -4270,7 +4270,7 @@ body.game-modal-dragging .game-modal-header {
 #projectStartupScreen .pg-slot:focus-visible, #projectStartupScreen button:focus-visible, #projectStartupScreen a:focus-visible, #projectStartupScreen input:focus-visible, .startup-carousel:focus-visible { outline: 2px solid #d1eba3; outline-offset: 3px; }
 .startup-search { display: block; margin-bottom: 24px; }.startup-search input { box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid var(--st-line); border-radius: 8px; background: var(--st-surface); color: var(--st-text); font: 15px var(--pz-font); }
 .startup-project-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }.startup-project-card { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 16px; min-height: 100px; border: 1px solid var(--st-line); border-radius: 10px; background: var(--st-surface); cursor: pointer; }.startup-project-card strong { overflow-wrap: anywhere; }.startup-project-card span { color: var(--st-muted); font-size: 12px; }.startup-project-card__delete { position: absolute; right: 6px; top: 6px; border: 0; background: none; color: var(--st-muted); cursor: pointer; font-size: 20px; }
-.startup-create { padding: 10px 15px; border: 0; border-radius: 8px; background: var(--st-accent); color: #182015; font: 800 14px var(--pz-font); cursor: pointer; }.startup-empty { color: var(--st-muted); }.startup-pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 25px 0; }.startup-pagination button:disabled { opacity: .4; cursor: default; }.startup-footer { padding: 12px 36px 20px; color: #a4b0a1; font-size: 12px; }
+.startup-create { padding: 10px 15px; border: 0; border-radius: 8px; background: var(--st-accent); color: #182015; font: 800 14px var(--pz-font); cursor: pointer; }.startup-empty { color: var(--st-muted); }.startup-pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 25px 0; }.startup-pagination button:disabled { opacity: .4; cursor: default; }.startup-footer { position: relative; margin-top: auto; padding-top: 12px; color: #a4b0a1; font-size: 12px; text-align: center; }
 .startup-backup-actions:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; }
 .startup-backup-actions button { background: #202b28; color: var(--st-text); border: 1px solid #435449; border-radius: 8px; padding: 9px 12px; font: 600 13px var(--pz-font); cursor: pointer; }
 .startup-backup-actions button:hover { border-color: var(--st-accent); }
@@ -4405,7 +4405,7 @@ body.game-modal-dragging .game-modal-header {
 #projectStartupScreen .startup-feed-toolbar .startup-feed-tabs { margin: 0; }
 #projectStartupScreen .startup-feed-toolbar .startup-carousel__controls { margin: 0; }
 .startup-sidebar::before { content: ''; position: absolute; left: 0; right: 0; top: min(29%, 240px); height: 210px; background: url('./assets/startup/clouds.png') center / 440px auto no-repeat; opacity: .45; pointer-events: none; }
-@media (max-width: 800px) { .startup-sidebar::before { opacity: .25; background-size: 220px auto; } }
+@media (max-width: 800px) { .startup-sidebar::before { opacity: .25; background-size: 220px auto; } .startup-footer { font-size: 10px; overflow-wrap: anywhere; } }
 
 .startup-game__link { display: block; color: inherit; text-decoration: none; }
 .startup-game__link:focus-visible { outline: 2px solid #c6d99a; outline-offset: -3px; }
