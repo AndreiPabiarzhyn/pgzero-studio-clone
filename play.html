@@ -13,6 +13,7 @@
     <meta http-equiv="Cache-Control" content="no-cache">
     <link rel="stylesheet" href="./theme.css?v=0.096">
     <link rel="stylesheet" href="./new-message.css">
+    <link rel="stylesheet" href="./play-launch.css?v=1">
     <style>
         #page-loader {
             position: fixed;
@@ -47,8 +48,6 @@
         .pg-play-page .pg-play-brand, .pg-play-page .pg-play-brand strong { color: #efe9db; }
         .pg-play-page .startup-brand__icon { width: 34px; height: 34px; border-radius: 8px; }
         .pg-play-page .startup-brand__icon .startup-svg { width: 20px; height: 20px; }
-        .pg-play-page .pg-play-main { background: #141b1c url('./assets/startup/stone-arch.png') no-repeat right 4% top 8%; background-size: min(42vw, 440px) auto; }
-        .pg-play-page .pg-play-intro { position: relative; padding: 40px 32px; max-width: min(420px, calc(100vw - 80px)); }
         .pg-play-page .pg-play-intro__label { color: #b7c4ac; font-size: 14px; text-transform: none; letter-spacing: 0; }
         .pg-play-page .pg-play-intro__title { color: #efe9db; overflow-wrap: anywhere; }
         .pg-play-page .pg-play-start-btn { padding: 14px 26px; border-radius: 9px; background: #adc477; color: #1b2719; box-shadow: none; font-size: 17px; }
@@ -61,7 +60,6 @@
         .pg-play-page .pg-play-game-overlay { background: #141b1c; }
         .pg-play-page .pg-play-game-window { border-color: #45504d; }
         .pg-play-page .pg-play-game-bar { background: #222d2b; border-color: #45504d; }
-        @media (max-width: 600px) { .pg-play-page .pg-play-header { padding: 8px 16px; } .pg-play-page .pg-play-main { background-size: 70vw auto; background-position: right top; } }
     </style>
 </head>
 <body class="pg-play-page">
@@ -73,7 +71,6 @@
                 <span class="startup-brand__icon" aria-hidden="true"><span class="startup-svg startup-svg--gamepad"></span></span>
                 <span><strong>PGZero</strong> Studio</span>
             </a>
-            <h1 class="pg-play-header__title" data-play-title data-i18n="play.title">Игра</h1>
         </header>
 
         <main class="pg-play-main">
@@ -87,13 +84,22 @@
 
             <section id="playIntro" class="pg-play-panel" hidden>
                 <div class="pg-play-intro">
-                    <p class="pg-play-intro__label" data-i18n="play.publishedLabel">Опубликованная игра</p>
-                    <h2 class="pg-play-intro__title" data-play-title data-i18n="play.title">Игра</h2>
-                    <button type="button" id="playPageStartBtn" class="pg-play-start-btn" data-i18n-aria-label="play.playBtn" aria-label="Играть">
-                        <span class="pg-play-start-btn__icon">▶</span>
-                        <span data-i18n="play.playBtn">Играть</span>
-                    </button>
-                    <p class="pg-play-intro__note"><span data-i18n="play.madeIn">Сделано в</span> <a href="./index.html">PGZero Studio</a></p>
+                    <div class="pg-play-cover">
+                        <img id="playCover" alt="" hidden>
+                    </div>
+                    <div class="pg-play-intro__details">
+                        <h1 class="pg-play-intro__title" data-play-title data-i18n="play.title">Игра</h1>
+                        <button type="button" id="playPageStartBtn" class="pg-play-start-btn" data-i18n-aria-label="play.playBtn" aria-label="Играть">
+                            <span class="pg-play-start-btn__icon" aria-hidden="true">▶</span>
+                            <span data-i18n="play.playBtn">Играть</span>
+                        </button>
+                        <section id="gameReactions" class="pg-game-reactions" aria-labelledby="gameReactionsTitle" hidden>
+                            <h3 id="gameReactionsTitle"></h3>
+                            <div id="gameReactionsChoices" class="pg-game-reactions__choices"></div>
+                            <p id="gameReactionsStatus" role="status"></p>
+                        </section>
+                        <p class="pg-play-intro__note"><span data-i18n="play.madeIn">Сделано в</span> <a href="./index.html">PGZero Studio</a></p>
+                    </div>
                 </div>
             </section>
 
@@ -159,7 +165,7 @@
     <script src="./lib/publish-link.js?v=0.075"></script>
     <script src="./lib/project-publish.js?v=0.075"></script>
     <script src="./lib/assets-gallery.js?v=0.075"></script>
-    <script src="./lib/play-page.js?v=0.075"></script>
+    <script src="./lib/play-page.js?v=0.075-launch1"></script>
     <script>
         window.addEventListener('load', function () {
             PZTooltip.init();
@@ -169,5 +175,6 @@
             });
         });
     </script>
+    <script type="module" src="./lib/game-reactions.mjs?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,129 @@
+.pg-play-page {
+    --launch-bg: #141b1c;
+    --launch-surface: #222b2c;
+    --launch-line: #45504d;
+    --launch-text: #efe9db;
+    --launch-muted: #c4cabe;
+    --launch-accent: #adc477;
+    background: var(--launch-bg);
+    color: var(--launch-text);
+}
+
+.pg-play-page .pg-play-header {
+    padding: 14px clamp(18px, 5vw, 64px);
+    background: var(--launch-bg);
+    border-color: var(--launch-line);
+}
+
+.pg-play-page .pg-play-brand,
+.pg-play-page .pg-play-brand strong { color: var(--launch-text); }
+
+.pg-play-page #playIntro {
+    box-sizing: border-box;
+    padding: clamp(22px, 5vw, 64px) clamp(14px, 5vw, 64px);
+}
+
+.pg-play-page .pg-play-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: stretch;
+    width: min(100%, 1120px);
+    max-width: none;
+    overflow: hidden;
+    border: 1px solid var(--launch-line);
+    border-radius: 16px;
+    background: var(--launch-surface);
+    text-align: left;
+}
+
+.pg-play-cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 340px;
+    background: #17201d url('./assets/startup/stone-arch.png') center / contain no-repeat;
+}
+
+.pg-play-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #111817;
+}
+
+.pg-play-cover img[hidden] { display: none; }
+
+.pg-play-intro__details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(20px, 4vw, 52px);
+}
+
+.pg-play-page .pg-play-intro__title {
+    margin: 0 0 20px;
+    font-size: clamp(1.85rem, 3.7vw, 3.25rem);
+    line-height: 1.04;
+    overflow-wrap: anywhere;
+}
+
+.pg-play-page .pg-play-start-btn {
+    min-height: 52px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    background: var(--launch-accent);
+    color: #182015;
+    box-shadow: none;
+    font-size: 1.05rem;
+}
+
+.pg-play-page .pg-play-start-btn:hover { background: #c7db99; }
+
+.pg-play-page .pg-play-start-btn__icon {
+    width: 22px;
+    height: 22px;
+    background: transparent;
+    font-size: .78rem;
+}
+
+.pg-game-reactions {
+    width: 100%;
+    margin-block: 24px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--launch-line);
+}
+
+.pg-game-reactions h3 { margin: 0 0 10px; font-size: .95rem; }
+.pg-game-reactions__choices { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.pg-game-reactions button {
+    min-height: 42px;
+    padding: 5px 9px;
+    border: 1px solid var(--launch-line);
+    border-radius: 7px;
+    background: var(--launch-bg);
+    color: inherit;
+    font: inherit;
+    font-size: .79rem;
+    cursor: pointer;
+}
+
+.pg-game-reactions button:hover { border-color: var(--launch-accent); }
+.pg-game-reactions button[aria-pressed="true"] { background: var(--launch-accent); color: #182015; }
+.pg-game-reactions button:disabled { cursor: wait; }
+.pg-play-page :is(button, a):focus-visible { outline: 2px solid var(--launch-accent); outline-offset: 3px; }
+.pg-game-reactions p { margin: 8px 0; color: var(--launch-muted); font-size: .8rem; }
+.pg-game-reactions p:empty { display: none; }
+
+.pg-play-page .pg-play-intro__note { margin-top: 20px; color: var(--launch-muted); }
+.pg-play-page .pg-play-intro__note a { color: var(--launch-accent); }
+
+@media (max-width: 720px) {
+    .pg-play-page .pg-play-intro { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+    .pg-play-cover { min-height: 0; aspect-ratio: 16 / 9; }
+    .pg-play-page .pg-play-start-btn { width: 100%; justify-content: center; }
+}
