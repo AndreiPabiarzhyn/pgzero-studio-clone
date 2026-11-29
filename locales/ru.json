@@ -1,5 +1,8 @@
 {
   "startup": {
+    "navigationLabel": "Навигация",
+    "catalogLabel": "Каталог проектов",
+    "paginationLabel": "Страницы",
     "backupDownload": "Скачать копию всех игр",
     "backupRestore": "Восстановить из копии",
     "backupPreparing": "Подготавливаем копию…",

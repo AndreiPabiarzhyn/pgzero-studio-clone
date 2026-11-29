@@ -57,7 +57,7 @@
 <div id="projectStartupScreen" class="pg-startup-screen" hidden>
     <aside class="startup-sidebar">
         <div class="startup-brand"><span class="startup-brand__icon" aria-hidden="true"><span class="startup-svg startup-svg--gamepad"></span></span><strong>PGZero<br>Studio</strong></div>
-        <nav class="startup-nav" aria-label="Навигация">
+        <nav class="startup-nav" aria-label="Навигация" data-i18n-aria-label="startup.navigationLabel">
             <button type="button" class="startup-nav__item is-active" data-startup-view="home" data-i18n-aria-label="startup.navHome" aria-label="Главная"><span class="startup-svg startup-svg--home" aria-hidden="true"></span><span data-i18n="startup.navHome">Главная</span></button>
             <button type="button" class="startup-nav__item" data-startup-view="mine" data-i18n-aria-label="startup.myGamesNav" aria-label="Мои игры"><span class="startup-svg startup-svg--gamepad" aria-hidden="true"></span><span data-i18n="startup.myGamesNav">Мои игры</span></button>
             <button type="button" class="startup-nav__item" data-startup-view="projects" data-i18n-aria-label="startup.navProjects" aria-label="Все проекты"><span class="startup-svg startup-svg--folder" aria-hidden="true"></span><span data-i18n="startup.navProjects">Все проекты</span></button>
@@ -76,14 +76,14 @@
                     <div class="startup-heading"><div><h1 id="featuredGamesTitle" data-i18n="startup.featuredTitle">Игры сообщества</h1><p data-i18n="startup.featuredHint">Попробуй игры, созданные в студии</p><button type="button" class="startup-text-link startup-library-link" data-startup-view="projects" data-i18n="startup.allGames">Все игры →</button></div>
                     </div>
                     <div class="startup-feed-toolbar">
-                    <div class="startup-feed-tabs" role="group" aria-label="Игры сообщества">
+                    <div class="startup-feed-tabs" role="group" aria-label="Игры сообщества" data-i18n-aria-label="startup.featuredTitle">
                         <button type="button" class="is-active" id="feedCurated" aria-pressed="true" data-i18n="startup.feedCurated">Выбор студии</button>
                         <button type="button" id="feedRecent" aria-pressed="false" data-i18n="startup.feedRecent">Недавно опубликованные</button>
                     </div>
                     <div class="startup-carousel__controls"><button type="button" id="featuredPrev" aria-label="Назад" data-i18n-aria-label="startup.previous"><span class="startup-svg startup-svg--prev" aria-hidden="true"></span></button><button type="button" id="featuredPause" aria-label="Пауза" data-i18n-aria-label="startup.pause"><span class="startup-svg startup-svg--pause" aria-hidden="true"></span></button><button type="button" id="featuredNext" aria-label="Далее" data-i18n-aria-label="startup.next"><span class="startup-svg startup-svg--next" aria-hidden="true"></span></button></div>
                     </div>
                     <p id="feedMessage" class="startup-feed-message" hidden role="status"></p>
-                    <div class="startup-carousel is-overflowing" id="featuredCarousel" tabindex="0" aria-label="Игры сообщества">
+                    <div class="startup-carousel is-overflowing" id="featuredCarousel" tabindex="0" aria-label="Игры сообщества" data-i18n-aria-label="startup.featuredTitle">
                         <div class="startup-carousel__track" id="featuredTrack">
                             <a class="startup-game" href="./play.html?id=koxrze" target="_blank" rel="noopener noreferrer"><img src="./published/previews/koxrze.webp" alt=""><span class="startup-game__body"><strong>Симулятор депа</strong><span data-i18n="startup.featuredCommunity">Игра сообщества</span><span class="startup-game__play" data-i18n="startup.featuredPlay">Играть</span></span></a>
                             <a class="startup-game" href="./play.html?id=rilylx" target="_blank" rel="noopener noreferrer"><img src="./published/previews/rilylx.webp" alt=""><span class="startup-game__body"><strong>Мопс-кликер</strong><span data-i18n="startup.featuredCommunity">Игра сообщества</span><span class="startup-game__play" data-i18n="startup.featuredPlay">Играть</span></span></a>
@@ -109,12 +109,12 @@
             </div>
             <section id="startupProjectsView" hidden aria-labelledby="allProjectsTitle"><div class="startup-heading"><div><h1 id="allProjectsTitle" data-i18n="startup.navProjects">Все проекты</h1><p id="startupCatalogHint" data-i18n="startup.libraryHint">Опубликованные игры сообщества</p></div><button type="button" class="startup-create" id="startupCreateProject" hidden data-i18n="startup.newProject">Новый проект</button></div>
                 <div id="startupBackupActions" class="startup-backup-actions" hidden><button type="button" id="startupBackupDownload" data-i18n="startup.backupDownload">Скачать копию всех игр</button><button type="button" id="startupBackupRestore" data-i18n="startup.backupRestore">Восстановить из копии</button><input id="startupBackupFile" type="file" accept=".pgzbackup,application/zip" hidden><span id="startupBackupStatus" role="status" aria-live="polite"></span></div>
-                <div class="startup-catalog-tabs" role="group" aria-label="Каталог проектов">
+                <div class="startup-catalog-tabs" role="group" aria-label="Каталог проектов" data-i18n-aria-label="startup.catalogLabel">
                     <button type="button" class="is-active" id="catalogLibrary" aria-pressed="true" data-i18n="startup.libraryTab">Библиотека игр</button>
                     <button type="button" id="catalogMine" aria-pressed="false" data-i18n="startup.mineTab">Мои проекты</button>
                 </div>
                 <label class="startup-search"><span class="sr-only" data-i18n="startup.search">Поиск по названию</span><input id="startupProjectSearch" type="search" data-i18n-placeholder="startup.search" placeholder="Поиск по названию"></label>
-                <div id="allProjectsGrid" class="startup-project-grid"></div><p id="allProjectsEmpty" class="startup-empty" hidden data-i18n="startup.noProjects">Проекты не найдены</p><div id="startupPagination" class="startup-pagination" aria-label="Страницы"></div>
+                <div id="allProjectsGrid" class="startup-project-grid"></div><p id="allProjectsEmpty" class="startup-empty" hidden data-i18n="startup.noProjects">Проекты не найдены</p><div id="startupPagination" class="startup-pagination" aria-label="Страницы" data-i18n-aria-label="startup.paginationLabel"></div>
             </section>
         </main>
         <footer class="startup-footer" data-i18n="startup.credit">Сделал Andrei Pabiarzhyn</footer>
@@ -2315,7 +2315,7 @@
     <script src="./lib/project-files.js"></script>
     <script src="./lib/project-gallery.js?v=0.075"></script>
     <script src="./lib/project-backup.js?v=0.090"></script>
-    <script src="./lib/startup-home.js?v=0.097-reactions1"></script>
+    <script src="./lib/startup-home.js?v=0.097-locale1"></script>
     <script src="./lib/game-templates.js?v=0.075"></script>
     <script src="./lib/layout-splitters.js"></script>
     <script src="./lib/sidebar-tabs.js?v=0.082"></script>
@@ -3132,7 +3132,7 @@ window.addEventListener('unhandledrejection', function(event) {
 })
 
 </script>
-    <script type="module" src="./lib/game-reactions.mjs?v=2"></script>
+    <script type="module" src="./lib/game-reactions.mjs?v=3"></script>
 </body>
 </html>
 

@@ -116,7 +116,7 @@
                     <div id="gameModalWindow" class="pg-play-game-window">
                         <div id="gameModalHeader" class="pg-play-game-bar">
                             <span id="gameTitle" class="pg-play-game-bar__title" data-play-title data-i18n="play.title">Игра</span>
-                            <button type="button" id="closeGameBtn" class="pg-play-game-bar__stop" data-i18n-title="play.stopGame" title="Остановить игру">✕</button>
+                            <button type="button" id="closeGameBtn" class="pg-play-game-bar__stop" aria-label="Остановить игру" data-i18n-aria-label="play.stopGame" data-i18n-title="play.stopGame" title="Остановить игру">✕</button>
                         </div>
                         <canvas id="gameCanvas" class="pg-play-game-canvas" tabindex="0"></canvas>
                     </div>
@@ -136,7 +136,7 @@
             </section>
         </main>
 
-        <footer class="pg-play-footer">Сделал Andrei Pabiarzhyn</footer>
+        <footer class="pg-play-footer" data-i18n="common.credit">Сделал Andrei Pabiarzhyn</footer>
     </div>
 
     <div id="output" hidden></div>
@@ -175,6 +175,6 @@
             });
         });
     </script>
-    <script type="module" src="./lib/game-reactions.mjs?v=2"></script>
+    <script type="module" src="./lib/game-reactions.mjs?v=3"></script>
 </body>
 </html>

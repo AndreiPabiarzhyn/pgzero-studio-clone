@@ -1,5 +1,8 @@
 {
   "startup": {
+    "navigationLabel": "Navigation",
+    "catalogLabel": "Project catalog",
+    "paginationLabel": "Pages",
     "backupDownload": "Download all games",
     "backupRestore": "Restore from backup",
     "backupPreparing": "Preparing backup…",
