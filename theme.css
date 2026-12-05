@@ -2484,29 +2484,38 @@ body.app-ready .app-footer {
 .item-actions-popover .gallery-btn-pop.is-danger:hover { background: rgba(220, 70, 70, .15) !important; }
 
 .layout-splitter {
+  position: relative;
   flex-shrink: 0;
-  background: #c7ddff;
-  transition: background 0.15s;
   z-index: 5;
 }
 
-.layout-splitter:hover,
-.layout-splitter:active {
+.layout-splitter::before {
+  content: '';
+  position: absolute;
+  inset: var(--splitter-inset);
+  background: #c7ddff;
+  border-radius: 2px;
+  transition: background 0.15s;
+  pointer-events: none;
+}
+
+.layout-splitter:hover::before,
+.layout-splitter:active::before {
   background: #5b8def;
 }
 
 .layout-splitter-v {
+  --splitter-inset: 0 1px;
   width: 6px;
   cursor: col-resize;
   margin: 0 2px;
-  border-radius: 3px;
 }
 
 .layout-splitter-h {
+  --splitter-inset: 1px 0;
   height: 6px;
   cursor: row-resize;
   margin: 4px 0;
-  border-radius: 3px;
 }
 
 body.layout-dragging-v,
@@ -2783,12 +2792,12 @@ body.layout-dragging-h * {
 }
 
 /* --- Splitters и справочник --- */
-[data-app-theme="dark"] .layout-splitter {
+[data-app-theme="dark"] .layout-splitter::before {
   background: var(--pz-border);
 }
 
-[data-app-theme="dark"] .layout-splitter:hover,
-[data-app-theme="dark"] .layout-splitter:active {
+[data-app-theme="dark"] .layout-splitter:hover::before,
+[data-app-theme="dark"] .layout-splitter:active::before {
   background: var(--pz-accent);
 }
 
@@ -3554,6 +3563,36 @@ body.game-modal-dragging .game-modal-header {
   position: absolute !important;
   inset: 0;
   height: 100% !important;
+}
+
+@media (forced-colors: none) {
+  .ide-editor-body .CodeMirror {
+    --editor-scroll-track: #fff;
+    --editor-scroll-thumb: #686e61;
+    --editor-scroll-hover: #48543e;
+  }
+
+  .ide-editor-body .CodeMirror:is(.cm-s-monokai, .cm-s-pgz-ide, .cm-s-blackboard, .cm-s-cobalt) {
+    --editor-scroll-thumb: #77816e;
+    --editor-scroll-hover: #a1b972;
+  }
+
+  .ide-editor-body .cm-s-monokai { --editor-scroll-track: #272822; }
+  .ide-editor-body .cm-s-pgz-ide { --editor-scroll-track: #1e1e2e; }
+  .ide-editor-body .cm-s-blackboard { --editor-scroll-track: #0c1021; }
+  .ide-editor-body .cm-s-cobalt { --editor-scroll-track: #002240; }
+
+  .ide-editor-body :is(.CodeMirror-vscrollbar, .CodeMirror-hscrollbar) {
+    scrollbar-color: var(--editor-scroll-thumb) var(--editor-scroll-track);
+  }
+
+  .ide-editor-body :is(.CodeMirror-vscrollbar, .CodeMirror-hscrollbar):hover {
+    scrollbar-color: var(--editor-scroll-hover) var(--editor-scroll-track);
+  }
+
+  .ide-editor-body :is(.CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler) {
+    background-color: var(--editor-scroll-track);
+  }
 }
 
 .ide-statusbar {
